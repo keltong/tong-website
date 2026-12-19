@@ -126,6 +126,13 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:linear-gradient(135d
 .row-edit-btn:hover{background:rgba(99,179,237,.22);color:#90caf9}
 .row-del-btn{background:rgba(255,80,80,.06);color:rgba(255,128,128,.42)}
 .row-del-btn:hover{background:rgba(255,80,80,.18);color:#ff8080}
+/* Must-do */
+.must-city{font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.45);margin:12px 0 2px}
+.must-city:first-child{margin-top:0}
+.must-text{font-size:12px;line-height:1.5}
+.must-sub{font-size:10.5px;color:rgba(255,255,255,.45);line-height:1.45;margin-top:1px}
+.must-sub.warn{color:#ffd24d}
+.must-legend{font-size:10.5px;color:rgba(255,255,255,.4);margin-bottom:8px;line-height:1.5}
 /* Tips */
 .tips-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
 .tip-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:11px;padding:11px}
@@ -201,6 +208,16 @@ body{font-family:'Segoe UI',system-ui,sans-serif;background:linear-gradient(135d
 </div>
 
 <div class="section">
+  <div class="section-toggle" id="secToggleMust" onclick="toggleSection('Must')">
+    <div><div class="sec-title">⭐ Must-Do List</div><div class="sec-meta" id="secMetaMust">What’s in the plan · what’s still optional</div></div>
+    <div class="sec-right"><div class="sec-chevron">▼</div></div>
+  </div>
+  <div class="section-body" id="secBodyMust">
+    <div class="list-card" id="mustContainer"></div>
+  </div>
+</div>
+
+<div class="section">
   <div class="section-toggle" id="secToggleTips" onclick="toggleSection('Tips')">
     <div><div class="sec-title">💡 City Tips</div><div class="sec-meta">Paris · Amsterdam · Liverpool · London</div></div>
     <div class="sec-right"><div class="sec-chevron">▼</div></div>
@@ -255,8 +272,9 @@ const DAYS=[
 {date:'Thu 21 Jan',label:'Day 1',theme:'Arrival — SIN→LGW→Paris',emoji:'✈️',color:'#8B1A2C',accent:'#6B0F1F',iconBg:'#F9D0D7',
 blocks:[
 {time:'02:35',icon:'✈️',title:'Depart SIN — SQ314 Business',detail:'Long-haul overnight flight to London Gatwick. Use the flight as a London night’s sleep.\n\nSilverKris Lounge: shower, hydrate, light snack only. Sleep from ~21:00–21:30 London time. Ask crew not to wake you.',route:null,tag:'💤 Sleep target: ~21:30 London time'},
-{time:'09:05',icon:'🛬',title:'Arrive London Gatwick',detail:'Lands at Gatwick North Terminal. Thameslink from Gatwick to St Pancras (~45 min, contactless tap). Drop bags at St Pancras left luggage (Level 0, ~£14/bag).\n\nKeep the transit low-key. Slow breakfast near King’s Cross / Granary Square. Be back at St Pancras by 14:15 — Eurostar asks you to arrive by 14:16 and gates close at 15:01.',route:'Gatwick → Thameslink → St Pancras (~45 min)',tag:'⚠️ Danger window 14:00–17:00 — do not nap'},
-{time:'15:31',icon:'🚄',title:'Eurostar → Paris Gare du Nord',detail:'Fully within Schengen — no passport control. Sit upright, coffee at the platform, stay engaged.\n\nArrives Paris 18:59.',route:'St Pancras → Paris Gare du Nord (Plus ✅)',tag:'✅ Booked · Coach 2 · be at the station by 14:16'},
+{time:'09:05',icon:'🛬',title:'Arrive London Gatwick',detail:'Lands at Gatwick North Terminal. Take the free inter-terminal shuttle (~2 min) to the South Terminal station, then Thameslink to St Pancras (~45 min, contactless tap). Drop bags at St Pancras left luggage (Level 0, ~£14/bag).\n\nKeep the transit low-key. Slow breakfast near King’s Cross / Granary Square. Be back at St Pancras by 14:15 — Eurostar asks you to arrive by 14:16 and gates close at 15:01.',route:'Gatwick → Thameslink → St Pancras (~45 min)',tag:'⚠️ Danger window 14:00–17:00 — do not nap'},
+{time:'12:30',icon:'🥗',title:'Light lunch near St Pancras / King’s Cross',detail:'Sit-down or grab-and-go, 40–45 min. Granary Square and the streets behind King’s Cross have plenty of options. Keep it light — you land in Paris at 18:59 and dinner is ~20:00.\n\nCollect bags and be at St Pancras by 14:15.',route:'Walk: Granary Square / King’s Cross → St Pancras (~5–10 min)',tag:'Quick bite OK'},
+{time:'15:31',icon:'🚄',title:'Eurostar → Paris Gare du Nord',detail:'Border process happens at St Pancras, before you board: ticket gates, security, UK exit check, then French passport control (including EES fingerprint and photo registration if you are not already registered). Be at the station by 14:16 as your ticket says — gates close 15:01.\n\nOnce on board, sit upright, coffee at the platform, stay engaged. Nothing at the Paris end.\n\nArrives Paris 18:59.',route:'St Pancras → Paris Gare du Nord (Plus ✅)',tag:'✅ Booked · Coach 2 · be at the station by 14:16'},
 {time:'18:59',icon:'🏨',title:'Arrive Paris → Hôtel Hélios Opéra',detail:'Taxi from Gare du Nord to Hôtel Hélios Opéra (~€15–20, big luggage). Check in, freshen up.',route:'Taxi: Gare du Nord → Hôtel Hélios Opéra',tag:null},
 {time:'~20:00',icon:'🍽️',title:'Dinner near hotel',detail:'Keep it close and simple. Nothing ambitious after a full travel day.\n\nTarget bed by 21:30–22:00 Paris time.',route:null,tag:null},
 {time:'22:00',icon:'📸',title:'Night Eiffel Tower — Pont d’Iéna',detail:'Head to Pont d’Iéna for night photos. Position yourself before 23:00 to catch the sparkle show at the top of the hour (runs every hour until 01:00).\n\nReturn to hotel after photos.',route:'Taxi/Uber: Hotel → Pont d’Iéna (~20 min)',tag:'⭐ Sparkle at top of the hour — position by 22:50'},
@@ -268,17 +286,19 @@ blocks:[
 {time:'11:00',icon:'🧸',title:'Jellycat at Galeries Lafayette Haussmann',detail:'Browse Jellycat Pâtisserie at GL Haussmann. Look for Paris-themed items and exclusives.',route:'Short walk: Palais Garnier → Galeries Lafayette Haussmann',tag:'Check for Paris exclusives'},
 {time:'12:00',icon:'👜',title:'Chanel 31 Rue Cambon',detail:'White Chanel box mission. Allow sufficient time for service — do not rush this.\n\nConsider booking a boutique appointment closer to the trip.',route:'Walk/taxi from GL Haussmann → 31 Rue Cambon, 1st arr.',tag:'🎯 White box mission — consider boutique appointment'},
 {time:'13:15',icon:'📸',title:'Eiffel Tower daytime — Trocadéro + Avenue de Camoëns',detail:'Daytime photos at the best viewpoints.\n\n• Trocadéro — the classic frontal view, elevated terrace\n• Avenue de Camoëns — excellent for framing shots\n• Pont d’Iéna — add if time allows\n\nTaxi from Rue Cambon saves time.',route:'Taxi: Rue Cambon → Trocadéro (~15 min)',tag:null},
+{time:'14:00',icon:'🥐',title:'Quick lunch — Trocadéro / Passy or Rue Cler',detail:'A 40-minute stop: café croque-monsieur, crêpe or a bakery sandwich. Rue Cler (7th, a few minutes by taxi from the Eiffel Tower) is a market street full of bakeries and food shops if you want something more local.\n\nLeave by 14:40 to reach the Estrapade by 15:00.',route:'Taxi or short walk from Trocadéro',tag:'Quick bite OK'},
 {time:'15:00',icon:'🎬',title:'Emily in Paris — Place de l’Estrapade',detail:'Emily’s apartment exterior and Gabriel’s restaurant exterior. Focused stop — the square is compact.\n\nContinue northeast toward Notre-Dame via the Panthéon area.',route:'Taxi: Trocadéro → Place de l’Estrapade, 5th arr. (~20 min)',tag:null},
 {time:'16:10',icon:'⛪',title:'Notre-Dame de Paris',detail:'Fully restored and reopened December 2024. Interior visit + exterior/Seine photos. Allow ~50 min.\n\nFree entry. Online slot at notredamedeparis.fr is optional — opens only a few hours before your visit.',route:'Walk/taxi: Estrapade → Île de la Cité (~15 min)',tag:null},
-{time:'17:15',icon:'☕',title:'Angelina — L’Africain hot chocolate',detail:'Chocolat chaud l’Africain: thick, dark, made with African cocoa, served with whipped cream. The most famous hot chocolate in Paris. Optional Mont-Blanc pastry.\n\n226 Rue de Rivoli — between Notre-Dame and the Louvre.',route:'Walk/taxi: Notre-Dame → Angelina, 226 Rue de Rivoli (~10 min)',tag:'⭐ Do not skip'},
-{time:'18:30',icon:'🏛️',title:'Louvre Museum — Friday late opening ✨',detail:'The Louvre opens until 21:45 on Fridays. Far thinner crowds than morning, beautiful Pyramid lighting.\n\nPriorities: Winged Victory, Venus de Milo, Mona Lisa (brief), Apollo Gallery. Pyramid night photos on exit.\n\n✅ Booked: Friday 18:30 timed entry, with audio guides. Enter via Carrousel or Pyramid (Porte des Lions closes 17:15).',route:'Walk from Angelina → Louvre (~5 min, same street)',tag:'✅ Booked 18:30 · tickets + audio guides'},
+{time:'17:15',icon:'☕',title:'Angelina — L’Africain hot chocolate',detail:'Chocolat chaud l’Africain: thick, dark, made with African cocoa, served with whipped cream. The most famous hot chocolate in Paris. Optional Mont-Blanc pastry.\n\n226 Rue de Rivoli — between Notre-Dame and the Louvre.\n\nDroppable: queues here can be long. If the line is more than ~20 min, skip it — you must be walking to the Louvre by 18:05 whatever happens.',route:'Walk/taxi: Notre-Dame → Angelina, 226 Rue de Rivoli (~10 min)',tag:'☕ Droppable — skip if the queue is long · leave by 18:05'},
+{time:'18:30',icon:'🏛️',title:'Louvre Museum — Friday late opening ✨',detail:'The Louvre is open until 21:00 on Fridays (last entry 20:00, rooms start clearing 20:30). Far thinner crowds than morning, beautiful Pyramid lighting.\n\nPriorities: Winged Victory, Venus de Milo, Mona Lisa (brief), Apollo Gallery. Pyramid night photos on exit.\n\n✅ Booked: Friday 18:30 timed entry, with audio guides. Enter via Carrousel or Pyramid (Porte des Lions closes 17:15).',route:'Walk from Angelina → Louvre (~5 min, same street)',tag:'✅ Booked 18:30 · tickets + audio guides'},
 {time:'21:15',icon:'🍽️',title:'Dinner — relaxed after long day',detail:'Keep dinner nearby and unhurried. See recommended eats.',route:'Walk/taxi back to hotel area',tag:null},
 ]},
 {date:'Sat 23 Jan',label:'Day 3',theme:'La Vallée Village + Shopping + Crazy Horse',emoji:'🛍️',color:'#8B1A2C',accent:'#6B0F1F',iconBg:'#F9D0D7',
 blocks:[
-{time:'08:30',icon:'🚞',title:'RER A → La Vallée Village',detail:'Leave early to maximise shopping time. RER A from Châtelet-Les Halles → Val d’Europe (~45 min, ~€8 each way).',route:'RER A: Châtelet-Les Halles → Val d’Europe (~45 min)',tag:null},
-{time:'10:00',icon:'🏪',title:'La Vallée Village shopping',detail:'100+ designer outlet boutiques at discounted prices. Open 10:00–20:00.\n\nSet a firm 14:30 departure so the evening stays comfortable.',route:null,tag:'Firm 14:30 departure — do not delay'},
-{time:'14:30',icon:'🚉',title:'Return to Paris — drop purchases at hotel',detail:'Back to Paris by ~14:30. Drop La Vallée shopping at the hotel before continuing into the city.',route:'RER A: Val d’Europe → Paris → hotel drop-off',tag:'Drop purchases before continuing'},
+{time:'08:30',icon:'🚞',title:'RER A → La Vallée Village',detail:'Leave early to maximise shopping time. RER A from Châtelet-Les Halles → Val d’Europe (~45 min, ~€8 each way).\n\nGrab a coffee and croissant at a bakery near the hotel first — the outlet does not open until 10:00.',route:'RER A: Châtelet-Les Halles → Val d’Europe (~45 min)',tag:null},
+{time:'10:00',icon:'🏪',title:'La Vallée Village shopping',detail:'100+ designer outlet boutiques at discounted prices. Open 10:00–20:00.\n\nSet a firm 14:00 departure — the RER back plus a hotel drop takes you to ~15:15, which only just fits the 15:45 Marais stop.',route:null,tag:'Firm 14:00 departure — do not delay'},
+{time:'12:30',icon:'🍽️',title:'Lunch at La Vallée Village',detail:'The village has cafés and restaurants — pick somewhere with quick service and sit for 40–45 min before the last stretch of shopping. You leave at 14:00.',route:null,tag:'Quick bite OK'},
+{time:'14:00',icon:'🚉',title:'Return to Paris — drop purchases at hotel',detail:'Leave Val d’Europe by 14:00. RER A gets you to Châtelet around 14:45; hotel drop by ~15:15. If you are running behind, skip the hotel drop and carry the bags straight to the Marais.',route:'RER A: Val d’Europe → Paris → hotel drop-off',tag:'Drop purchases before continuing'},
 {time:'15:45',icon:'🛍️',title:'RSVP Paris',detail:'8 Rue Saint-Claude, 3rd arr. (Le Marais). Targeted stop. Allow ~40 min.\n\nVerify Saturday opening hours before visiting.',route:'Metro/taxi: Hotel → 8 Rue Saint-Claude, Marais',tag:'Verify Saturday hours'},
 {time:'16:25',icon:'🚗',title:'Travel to Saint-Germain',detail:'Head to Saint-Germain-des-Prés for Citypharma.',route:'Taxi/Metro: Marais → Saint-Germain (~10 min)',tag:null},
 {time:'16:45',icon:'💊',title:'Citypharma — French pharmacy haul',detail:'One of the best French pharmacies for beauty and skincare. Bring a shopping list to save time.\n\nSuggested: La Roche-Posay, Bioderma, Avène, Caudalie, Nuxe, Embryolisse, Vichy, Klorane.\n\nVerify Saturday hours.',route:'Citypharma, 26 Rue du Four, 6th arr., Saint-Germain',tag:'Verify Saturday hours'},
@@ -294,7 +314,7 @@ blocks:[
 {time:'11:40',icon:'🍽️',title:'Final French lunch',detail:'Final Paris bistro lunch near Musée d’Orsay — Les Antiquaires area / Rue du Bac. Tell the restaurant you need to leave by 12:30.',route:'Near Orsay — Rue du Bac / Left Bank',tag:'Tell restaurant: leave by 12:30'},
 {time:'12:50',icon:'🛍️',title:'Last-minute shopping',detail:'Quick final stop at Galeries Lafayette Haussmann — French beauty, gifts, gourmet souvenirs. Stay close to hotel.',route:'Taxi: Orsay area → Galeries Lafayette Haussmann',tag:'Stay close'},
 {time:'13:15',icon:'🧳',title:'Collect luggage',detail:'Return to Hôtel Hélios Opéra, collect stored luggage and reorganise shopping bags.\n\nAim to leave hotel by 13:30.',route:'Hôtel Hélios Opéra',tag:'Leave hotel by 13:30'},
-{time:'13:30',icon:'🚗',title:'Taxi to Gare du Nord',detail:'Head to the station with a generous buffer for the 15:23 Amsterdam train (be at the station by 15:03).\n\nTarget arrival at Gare du Nord: 13:50–14:00. No passport control (Schengen) — just find the platform.',route:'Taxi: Hotel → Paris Gare du Nord',tag:null},
+{time:'13:30',icon:'🚗',title:'Taxi to Gare du Nord',detail:'Head to the station with a generous buffer for the 15:23 Amsterdam train (be at the station by 15:03).\n\nTarget arrival at Gare du Nord: 13:50–14:00. No passport control (Schengen) — just find the platform.\n\nBuy a sandwich or snack at the station before boarding — you will not eat dinner until ~19:30 in Amsterdam.',route:'Taxi: Hotel → Paris Gare du Nord',tag:null},
 {time:'15:23',icon:'🚄',title:'Train Paris → Amsterdam ✅',detail:'Eurostar Plus, coach 12. Depart Paris Gare du Nord 15:23, arrives Amsterdam Centraal 18:50. Fully within Schengen — no passport control. Dutch stations scan your ticket on entry and exit.',route:'Gare du Nord → Amsterdam Centraal 15:23→18:50 ✅',tag:'✅ Booked · coach 12'},
 {time:'~19:15',icon:'🌷',title:'Arrive Amsterdam → Amsterdam Marriott',detail:'Check in Amsterdam Marriott Hotel, Stadhouderskade 12 — near Leidseplein and a short walk from the Van Gogh Museum and Rijksmuseum.\n\nFirst Amsterdam evening: browse shops around Leidseplein, then canal stroll before dinner.',route:'Tram/taxi from Amsterdam Centraal → Amsterdam Marriott',tag:null},
 ]},
@@ -314,7 +334,7 @@ blocks:[
 ]},
 {date:'Tue 26 Jan',label:'Day 6',theme:'Zaanse Schans + Canals + Final Shopping',emoji:'🌬️',color:'#CC5500',accent:'#A04200',iconBg:'#FDDDB5',
 blocks:[
-{time:'08:30',icon:'🚆',title:'Travel to Zaanse Schans',detail:'Train from Amsterdam Centraal → Zaandam (Sprinter, ~17 min) then walk to Zaanse Schans (~10 min). Check live transport on the day.',route:'Hotel → Amsterdam Centraal (tram) → Zaandam → Zaanse Schans',tag:'Check live transport'},
+{time:'08:30',icon:'🚆',title:'Travel to Zaanse Schans',detail:'Train from Amsterdam Centraal → Zaandam (Sprinter, ~17 min) then walk to Zaanse Schans (~10 min). Check live transport on the day.\n\nBreakfast first at the hotel or a pastry at Centraal — lunch is in Zaanse Schans at 12:30.',route:'Hotel → Amsterdam Centraal (tram) → Zaandam → Zaanse Schans',tag:'Check live transport'},
 {time:'10:00',icon:'🌬️',title:'Zaanse Schans — Windmills + Village',detail:'Free outdoor heritage area. Working windmills, traditional green wooden houses, panoramic views.\n\nIf operating, consider entering De Kat windmill (admission charged). Winter opening hours vary — check dezaanseschans.nl.',route:'Zaanse Schans village — self-guided',tag:'Check winter windmill calendar'},
 {time:'11:30',icon:'🧀',title:'Cheese + clog workshops',detail:'Cheese tasting and demonstration + wooden clog workshop. Include both while exploring the village.',route:'Within Zaanse Schans',tag:null},
 {time:'12:30',icon:'🥞',title:'Dutch lunch at Zaanse Schans',detail:'Dutch pancakes or simple lunch at one of the village cafés before returning. Keep it efficient.',route:'Zaanse Schans café',tag:null},
@@ -327,33 +347,33 @@ blocks:[
 blocks:[
 {time:'05:30',icon:'⏰',title:'Wake up — early start',detail:'Taxi to Amsterdam Centraal Station. Leave hotel by 05:30 — be at the Eurostar terminal by 06:00 (ticket checks close 06:10, UK border checks before boarding). Pack everything the night before.',route:'Taxi: Amsterdam Marriott → Amsterdam Centraal (~15 min)',tag:'⚠️ Pack the night before'},
 {time:'06:40',icon:'🚄',title:'Eurostar Amsterdam → London St Pancras',detail:'Eurostar Plus, coach 2. Departs 06:40, arrives London St Pancras 09:57. Booked ✅.',route:'Amsterdam Centraal → London St Pancras ✅ 06:40–09:57',tag:null},
-{time:'11:41',icon:'🚄',title:'London Euston → Liverpool Lime Street',detail:'Short walk or taxi from St Pancras to Euston (~10 min). Avanti West Coast 11:41 → 14:04, coach H. Advance ticket — fixed to this train.\n\nYou land at St Pancras at 09:57, so there is about 1h40 for breakfast and the Euston transfer.',route:'St Pancras → Euston (walk/taxi) → Liverpool Lime Street (~2h25)',tag:'✅ Booked · Coach H'},
-{time:'14:04',icon:'🏨',title:'Arrive Liverpool → Delta Hotels',detail:'Walk from Lime Street to Delta Hotels Liverpool City Centre, Queen Square (~10 min). Ask for early check-in, otherwise leave bags. Freshen up and eat something proper.\n\nAbout 2h15 before you leave for Anfield at 16:30.',route:'Walk: Lime Street → Delta Hotels Queen Square (~10 min)',tag:null},
+{time:'11:41',icon:'🚄',title:'London Euston → Liverpool Lime Street',detail:'Short walk or taxi from St Pancras to Euston (~10 min). Avanti West Coast 11:41 → 14:04, coach H. Advance ticket — fixed to this train.\n\nYou land at St Pancras at 09:57, so there is about 1h40 for breakfast and the Euston transfer. Pick up a sandwich for the train at Euston.',route:'St Pancras → Euston (walk/taxi) → Liverpool Lime Street (~2h25)',tag:'✅ Booked · Coach H'},
+{time:'14:04',icon:'🏨',title:'Arrive Liverpool → Delta Hotels',detail:'Walk from Lime Street to Delta Hotels Liverpool City Centre, Queen Square (~10 min). Ask for early check-in, otherwise leave bags. Freshen up and eat something proper — Liverpool ONE and Bold Street are close if the hotel is not ready.\n\nAbout 2h15 before you leave for Anfield at 16:30.',route:'Walk: Lime Street → Delta Hotels Queen Square (~10 min)',tag:null},
 {time:'16:30',icon:'⚽',title:'Head to Anfield — Carlsberg Dugout',detail:'Leave hotel by 16:30. Bus 17 from Queen Square direct to Anfield. Or 917 matchday express from Commutation Row.\n\nArrive by 17:00. Enter via Main Stand Reception Level 2. Carlsberg Dugout Level 4.',route:'Bus 17 from Queen Square → Anfield. Enter via Main Stand Reception Level 2.',tag:null},
-{time:'17:00',icon:'🏟️',title:'Carlsberg Dugout opens',detail:'Carlsberg Dugout, Level 4, Main Stand.\n\n• Complimentary street food stalls (served up to kickoff)\n• Cashless pay bar pre-match and 1hr post-match\n• Visit from a former LFC or LFCW player\n• Half-time complimentary drink (pre-poured)\n• Matchday programme + Free WiFi\n\nSeating at a premium — arrive at 17:00 opening.',route:null,tag:'✅ Carlsberg Dugout · Block M9 Main Stand Middle Tier'},
+{time:'17:00',icon:'🏟️',title:'Carlsberg Dugout opens',detail:'Carlsberg Dugout, Level 4, Main Stand.\n\n• Complimentary street food stalls (served up to kickoff — have your proper meal here before 20:00)\n• Cashless pay bar pre-match and 1hr post-match\n• Visit from a former LFC or LFCW player\n• Half-time complimentary drink (pre-poured)\n• Matchday programme + Free WiFi\n\nSeating at a premium — arrive at 17:00 opening.',route:null,tag:'✅ Carlsberg Dugout · Block M9 Main Stand Middle Tier'},
 {time:'20:00',icon:'🏆',title:'Liverpool v RC Lens — Champions League',detail:'Kickoff 20:00. Champions League night at Anfield. Block M9, Main Stand Middle Tier.',route:null,tag:'🏆 Champions League'},
 {time:'~22:00',icon:'🍺',title:'Post-match — Carlsberg Dugout (1hr)',detail:'Lounge open 1 hour after final whistle. Stay — no rush to join the crowds. Cashless bar continues.\n\nHead back to Delta when ready, ~22:30–23:00.',route:null,tag:null},
 ]},
-{date:'Thu 28 Jan',label:'Day 8',theme:'Liverpool — Recover + Beatles + Waterfront',emoji:'🎵',color:'#C8102E',accent:'#9A0020',iconBg:'#F9C0C8',
+{date:'Thu 28 Jan',label:'Day 8',theme:'Liverpool — Recover + Anfield Tour + Cathedrals',emoji:'🏟️',color:'#C8102E',accent:'#9A0020',iconBg:'#F9C0C8',
 blocks:[
 {time:'09:30',icon:'☕',title:'Recovery morning',detail:'Back at the hotel ~23:00 after a Champions League night. No early alarm — slow breakfast.',route:null,tag:null},
-{time:'10:30',icon:'🎸',title:'The Beatles Story Museum',detail:'Albert Dock. The most comprehensive Beatles museum — Hamburg clubs to Abbey Road. Allow 2 hours.\n\nWinter hours: open 9:00–17:30, last entry 16:15 (Sun–Fri). Book a timed slot online at beatlesstory.com.',route:'Walk: Delta → Liverpool ONE → Albert Dock (~15–20 min)',tag:'📱 Book a timed slot at beatlesstory.com'},
-{time:'12:45',icon:'🌊',title:'Albert Dock + Pier Head waterfront',detail:'Albert Dock’s brick warehouses, then a short walk north to Pier Head for the Three Graces: Royal Liver Building, Cunard Building and Port of Liverpool Building. Beatles statue at Pier Head.\n\nMerseyside Maritime Museum (free) is on the dock if you want a quick look. A Mersey ferry cruise is optional — winter sailings are limited, so check on the day.',route:'Walk: Beatles Story → Pier Head (~10–15 min)',tag:null},
-{time:'14:15',icon:'🎶',title:'Mathew Street + Cavern Club',detail:'The Cavern Club where The Beatles played 292 times. Mathew Street is lined with music venues and memorabilia shops. Late lunch nearby.\n\nA daytime quick look — the live-music night is Saturday.',route:'Walk: Pier Head → Mathew Street (~10 min)',tag:null},
-{time:'15:45',icon:'🏛️',title:'William Brown Street — Walker Art Gallery',detail:'St George’s Hall and the Walker Art Gallery (free) are a short walk from Lime Street and the hotel. About 1 hour, then back to freshen up. Check opening hours on the day.',route:'Walk: Mathew Street → William Brown Street (~10 min)',tag:'Check hours'},
+{time:'11:00',icon:'🏟️',title:'Anfield Stadium Tour',detail:'Thursday is the day to do it: the dressing rooms are closed the day before a home match, so Friday would have missed them. Includes the tunnel, pitch views, press room and museum. Allow 2–3 hours.\n\nThis is the day after your Lens match, when tours get busy — book as early as you can at liverpoolfc.com and check the winter tour times (reported as roughly 10:00–17:00, last admission ~14:30).',route:'Bus 17 from Queen Square (~25 min) or taxi to Anfield (~£12–15)',tag:'📱 Book at liverpoolfc.com'},
+{time:'13:30',icon:'🛍️',title:'Bold Street lunch + independent shops',detail:'Liverpool’s most vibrant independent shopping street — cafés, bookshops, vintage, food. Have lunch here, then walk on to Hope Street.',route:'Taxi/bus back from Anfield → Bold Street (~20 min)',tag:null},
+{time:'15:00',icon:'⛪',title:'Hope Street — Two Cathedrals',detail:'One of the best architectural walks in England.\n\n• Liverpool Anglican Cathedral — largest in the UK. The tower view is worth it (about £8); aim to be up by ~15:45 for golden light — last tower entry is around 16:30, check on the day.\n• Walk 500m along Hope Street\n• Liverpool Metropolitan Cathedral (RC, 1967) — modernist circular design, extraordinary lantern tower interior\n\nThe Philharmonic pub on Hope Street has a famously ornate interior if you want a quick stop.',route:'Walk: Bold Street → Hope Street (~10–15 min). The two cathedrals are ~500m apart.',tag:'⭐ Tower: last entry ~16:30'},
 {time:'19:00',icon:'🍽️',title:'Dinner',detail:'See recommended eats.',route:null,tag:null},
 ]},
-{date:'Fri 29 Jan',label:'Day 9',theme:'Liverpool — Anfield Tour + Bold Street + Cathedrals',emoji:'⛪',color:'#C8102E',accent:'#9A0020',iconBg:'#F9C0C8',
+{date:'Fri 29 Jan',label:'Day 9',theme:'Liverpool — Beatles + Waterfront + Cavern',emoji:'🎵',color:'#C8102E',accent:'#9A0020',iconBg:'#F9C0C8',
 blocks:[
-{time:'10:00',icon:'🏟️',title:'Anfield Stadium Tour',detail:'Derby day is now confirmed — book at liverpoolfc.com. Includes pitch-side, dressing rooms, tunnel, museum. Allow 2 hours.',route:'Taxi to Anfield (~£12–15) or Bus 17 from Queen Square',tag:'📱 Book at liverpoolfc.com'},
-{time:'13:00',icon:'🛍️',title:'Bold Street lunch + independent shops',detail:'Liverpool’s most vibrant independent shopping street — cafés, bookshops, vintage, food. Have lunch here, then walk on to Hope Street.',route:'Taxi/bus back from Anfield → Bold Street (~20 min)',tag:null},
-{time:'14:45',icon:'⛪',title:'Hope Street — Two Cathedrals',detail:'One of the best architectural walks in England.\n\n• Liverpool Anglican Cathedral — largest in the UK. The tower view is worth it (about £8); aim to be up by ~15:45 for golden light — last tower entry is around 16:30, check on the day.\n• Walk 500m along Hope Street\n• Liverpool Metropolitan Cathedral (RC, 1967) — modernist circular design, extraordinary lantern tower interior\n\nThe Philharmonic pub on Hope Street has a famously ornate interior if you want a quick stop.',route:'Walk: Bold Street → Hope Street (~10–15 min). The two cathedrals are ~500m apart.',tag:'⭐ Tower: last entry ~16:30'},
-{time:'19:00',icon:'🍽️',title:'Dinner',detail:'See recommended eats.',route:null,tag:null},
+{time:'10:00',icon:'🎸',title:'The Beatles Story Museum',detail:'Albert Dock. The most comprehensive Beatles museum — Hamburg clubs to Abbey Road. Allow 2 hours. Have breakfast at the hotel first.\n\nWinter hours: open 9:00–17:30, last entry 16:15 (Sun–Fri). Book a timed slot online at beatlesstory.com.',route:'Walk: Delta → Liverpool ONE → Albert Dock (~15–20 min)',tag:'📱 Book a timed slot at beatlesstory.com'},
+{time:'12:15',icon:'🌊',title:'Albert Dock + Pier Head waterfront',detail:'Albert Dock’s brick warehouses, then a short walk north to Pier Head for the Three Graces: Royal Liver Building, Cunard Building and Port of Liverpool Building. Beatles statue at Pier Head.\n\nMerseyside Maritime Museum (free) is on the dock if you want a quick look. A Mersey ferry cruise is optional — winter sailings are limited, so check on the day.',route:'Walk: Beatles Story → Pier Head (~10–15 min)',tag:null},
+{time:'13:45',icon:'🎶',title:'Mathew Street + Cavern Club',detail:'The Cavern Club where The Beatles played 292 times. Mathew Street is lined with music venues and memorabilia shops. Lunch nearby — a pub or café on or around Mathew Street, 45 min.\n\nA daytime quick look — the live-music night is Saturday.',route:'Walk: Pier Head → Mathew Street (~10 min)',tag:null},
+{time:'15:15',icon:'🏛️',title:'William Brown Street — Walker Art Gallery',detail:'St George’s Hall and the Walker Art Gallery (free) are a short walk from Lime Street and the hotel. About 1 hour, then back to freshen up. Check opening hours on the day.',route:'Walk: Mathew Street → William Brown Street (~10 min)',tag:'Check hours'},
+{time:'19:00',icon:'🍽️',title:'Dinner',detail:'See recommended eats. Derby tomorrow — an early night, and leave the hotel by ~08:45.',route:null,tag:null},
 ]},
 {date:'Sat 30 Jan',label:'Day 10',theme:'Derby Day — Liverpool v Everton',emoji:'⚽',color:'#C8102E',accent:'#9A0020',iconBg:'#F9C0C8',
 blocks:[
 {time:'08:00',icon:'☕',title:'Early breakfast',detail:'Kickoff is Saturday 30 Jan at 12:30 and the Forever Reds Lounge opens at 09:30. Light breakfast, then leave the hotel by ~08:45 — matchday traffic around Anfield builds early.',route:null,tag:'Leave hotel by 08:45'},
-{time:'09:30',icon:'🏟️',title:'DERBY DAY: Forever Reds Lounge',detail:'Enter via Sir Kenny Dalglish Stand Reception. Lounge access 3hrs before kickoff.\n\n• Complimentary pre-match street food\n• Cashless pay bar\n• Former LFC/LFCW player visit\n• Half-time complimentary drink\n\nArrive at the 09:30 opening — seating at a premium.',route:'Bus 17 from Queen Square. Enter: Sir Kenny Dalglish Stand Reception.',tag:'✅ Forever Reds Lounge · Sir Kenny Dalglish Stand Lower Tier'},
+{time:'09:30',icon:'🏟️',title:'DERBY DAY: Forever Reds Lounge',detail:'Enter via Sir Kenny Dalglish Stand Reception. Lounge access 3hrs before kickoff.\n\n• Complimentary pre-match street food — this is your lunch, so keep the 08:00 breakfast light\n• Cashless pay bar\n• Former LFC/LFCW player visit\n• Half-time complimentary drink\n\nArrive at the 09:30 opening — seating at a premium.',route:'Bus 17 from Queen Square. Enter: Sir Kenny Dalglish Stand Reception.',tag:'✅ Forever Reds Lounge · Sir Kenny Dalglish Stand Lower Tier'},
 {time:'12:30',icon:'🔴',title:'DERBY DAY: Liverpool v Everton — KO 12:30',detail:'The Merseyside Derby. Anfield. Hospitality tickets confirmed.',route:null,tag:'🔴 Liverpool v Everton · Merseyside Derby'},
 {time:'~15:30',icon:'🍺',title:'Post-match — Forever Reds (1hr)',detail:'Lounge open 1hr after final whistle. Stay until crowds thin. Leave ~16:00. Pack tonight — the London train is at 10:43 tomorrow.',route:null,tag:null},
 {time:'19:00',icon:'🎶',title:'Derby night — dinner + live music',detail:'Wind down after the match: dinner in the city centre, then live music at the Cavern Club or a pub on Mathew Street.',route:'Walk: Delta → Mathew Street (~10 min)',tag:null},
@@ -363,12 +383,13 @@ blocks:[
 {time:'09:00',icon:'🧳',title:'Slow breakfast + check-out',detail:'Easy morning after derby day. Pack, check out of Delta Hotels and have breakfast. Leave for Lime Street by 10:15.',route:null,tag:'Leave hotel by 10:15'},
 {time:'10:43',icon:'🚄',title:'Avanti Liverpool Lime Street → London Euston',detail:'Departs 10:43, arrives London Euston 13:06. Coach E. Advance ticket — fixed to this train.',route:'Walk: Delta → Lime Street (~10 min), then train to Euston (~2h25)',tag:'✅ Booked · Coach E'},
 {time:'13:30',icon:'🏨',title:'Arrive London → citizenM Victoria',detail:'Taxi from Euston to citizenM London Victoria Station, 292 Vauxhall Bridge Road. Check in — 3 nights, 31 Jan to 3 Feb. Drop bags and freshen up.',route:'Taxi: Euston → citizenM Victoria Station',tag:'✅ Booked · free cancellation until 23:59 on 29 Jan'},
+{time:'14:15',icon:'🥪',title:'Late lunch near Victoria',detail:'You arrive at the hotel ~13:30 without having eaten since breakfast. A relaxed 45-minute lunch — Victoria Street and Cardinal Place have plenty of quick options, or try the hotel’s own food counter if it is open.',route:'Walk from citizenM Victoria',tag:'Quick bite OK'},
 {time:'15:30',icon:'🕰️',title:'Big Ben + Westminster Bridge',detail:'Walk from the hotel (~15–20 min) to Westminster Bridge for the classic view of Big Ben and the Elizabeth Tower. Then cross the bridge to the South Bank for the river view back, with the London Eye lit up at dusk.\n\nSunset is around 17:00 — be at the bridge by 16:15 for golden hour into blue hour.',route:'Walk: citizenM Victoria → Westminster Bridge (~15–20 min), then along the South Bank',tag:'⭐ Big Ben'},
 {time:'18:30',icon:'🍽️',title:'Easy dinner',detail:'Keep it simple on the South Bank or near Westminster after a travel day. Tube back to Victoria from Westminster (a few stops).',route:null,tag:null},
 ]},
 {date:'Mon 1 Feb',label:'Day 12',theme:'London — Westminster + Whitehall + Covent Garden',emoji:'🎡',color:'#1A3A6B',accent:'#0F2447',iconBg:'#B8CCE8',
 blocks:[
-{time:'09:30',icon:'⛪',title:'Westminster Abbey',detail:'Open Monday 09:30–15:30 (last entry); closed to visitors on Sundays. Pre-book at westminster-abbey.org (~£30). Allow 1.5 hours — royal tombs, Poets’ Corner, Coronation Chair.\n\nIf you have already been inside, skip it and give the War Rooms more time.',route:'Walk: citizenM Victoria → Westminster Abbey (~20 min) or Tube to Westminster',tag:'📱 Pre-book at westminster-abbey.org'},
+{time:'09:30',icon:'⛪',title:'Westminster Abbey',detail:'Open Monday 09:30–15:30 (last entry); closed to visitors on Sundays. Pre-book at westminster-abbey.org (~£30). Allow 1.5 hours — royal tombs, Poets’ Corner, Coronation Chair. Have breakfast before you leave the hotel; there is nothing planned until the 14:15 lunch.\n\nIf you have already been inside, skip it and give the War Rooms more time.',route:'Walk: citizenM Victoria → Westminster Abbey (~20 min) or Tube to Westminster',tag:'📱 Pre-book at westminster-abbey.org'},
 {time:'11:30',icon:'🛡️',title:'Churchill War Rooms',detail:'Britain’s secret underground WWII headquarters — cabinet rooms, Map Room and the Churchill Museum. Open 09:30–18:00 daily, last entry 17:00. Allow 2–2.5 hours. Pre-book a timed slot at iwm.org.uk (~£30–34).',route:'Walk: Westminster Abbey → Clive Steps, King Charles Street (~8 min, through St James’s Park edge)',tag:'📱 Pre-book at iwm.org.uk'},
 {time:'14:15',icon:'🥪',title:'Late lunch',detail:'Lunch around Whitehall or Trafalgar Square — keep it quick, the afternoon is all walking.',route:null,tag:null},
 {time:'15:15',icon:'🎨',title:'Whitehall walk → National Gallery',detail:'Walk up Whitehall past Horse Guards and Downing Street gates to Trafalgar Square. National Gallery is free — about 1 hour: Van Gogh’s Sunflowers, Turner, Monet.',route:'Walk: War Rooms → Whitehall → Trafalgar Square (~20 min)',tag:null},
@@ -377,7 +398,7 @@ blocks:[
 ]},
 {date:'Tue 2 Feb',label:'Day 13',theme:'London — Kensington + Final Dinner',emoji:'🎡',color:'#1A3A6B',accent:'#0F2447',iconBg:'#B8CCE8',
 blocks:[
-{time:'10:00',icon:'🖼️',title:'V&A Museum',detail:'Free, excellent. Highlights: Cast Courts, Fashion, Jewellery, Medieval and Renaissance. Allow 2 hours. The Natural History Museum is next door (free) if you prefer dinosaurs.',route:'Tube: Victoria → South Kensington (District/Circle, ~10 min)',tag:'Free'},
+{time:'10:00',icon:'🖼️',title:'V&A Museum',detail:'Free, excellent. Highlights: Cast Courts, Fashion, Jewellery, Medieval and Renaissance. Allow 2 hours. Eat breakfast before you leave. The Natural History Museum is next door (free) if you prefer dinosaurs.',route:'Tube: Victoria → South Kensington (District/Circle, ~10 min)',tag:'Free'},
 {time:'12:30',icon:'🛒',title:'Knightsbridge — Harrods + lunch',detail:'Walk along Brompton Road to Harrods (~15 min). Food halls for lunch, last-minute gifts.',route:'Walk: V&A → Harrods (~15 min)',tag:null},
 {time:'14:30',icon:'🌳',title:'Hyde Park + Kensington Gardens',detail:'Easy afternoon walk: Hyde Park, Serpentine, Kensington Gardens. Head back to the hotel by ~16:30 to pack — departure tomorrow is 06:30.',route:'Walk: Harrods → Hyde Park → Hyde Park Corner → Victoria',tag:'Easy afternoon'},
 {time:'19:00',icon:'🍽️',title:'Best dinner of the trip',detail:'Last full dinner — make it count. See recommended eats. Pack tonight: departure tomorrow is 06:30 from the hotel.',route:null,tag:'🎉 Final dinner'},
@@ -387,17 +408,17 @@ blocks:[
 blocks:[
 {time:'05:30',icon:'⏰',title:'Wake up — bags already packed',detail:'Pack everything the night before.',route:null,tag:'⚠️ Pack night before — non-negotiable'},
 {time:'06:30',icon:'🚂',title:'Victoria Station → Gatwick Express',detail:'Walk from citizenM to Victoria Station (~3 min). Gatwick Express direct, ~30 min.',route:'citizenM → Victoria Station (walk) → Gatwick Express → LGW (~30 min)',tag:null},
-{time:'07:00',icon:'🛬',title:'Arrive Gatwick — LGW North Terminal',detail:'SQ309 departs from LGW North Terminal (Terminal N). Check-in, bag drop, security. Allow 2 hours at the airport.',route:null,tag:null},
+{time:'07:00',icon:'🛬',title:'Arrive Gatwick — LGW North Terminal',detail:'SQ309 departs from LGW North Terminal (Terminal N). Check-in, bag drop, security. Allow 2 hours at the airport. Eat breakfast after bag drop — airport café, or the lounge if your ticket gives access.',route:null,tag:null},
 {time:'09:20',icon:'✈️',title:'SQ309 — London Gatwick → Singapore',detail:'Business class. Arrives Singapore Changi 4 Feb 06:15.',route:'LGW → SIN, Business ✅',tag:null},
 ]},
 ];
 
 const BLOCK_EATS={
-'1_9':[
+'1_10':[
 {icon:'🥘',name:'Bouillon Chartier',type:'Grands Boulevards — historic brasserie',why:'1896 interior unchanged. Very affordable, no reservations.',tag:'Walk from hotel'},
 {icon:'🍷',name:'Au Petit Riche',type:'Classic French brasserie — Rue Le Peletier',why:'Quieter, good solo dining, reservations possible.',tag:null}
 ],
-'2_7':[
+'2_8':[
 {icon:'🍽️',name:'Septime',type:'Modern French — Rue de Charonne, 11th',why:'One of Paris’s best. Book 3–4 weeks before travel.',tag:'⭐ Book ahead'},
 {icon:'🏮',name:'Le Grand Café des Capucines',type:'Belle Époque brasserie — near hotel',why:'No reservations, open late, spectacular interior.',tag:null}
 ],
@@ -417,11 +438,11 @@ const BLOCK_EATS={
 {icon:'🏠',name:'The Pantry',type:'Traditional Dutch — Leidsekruisstraat 21',why:'If missed on arrival night, use it here.',tag:'Reserve nearer trip'},
 {icon:'🍷',name:'Rijsel',type:'Belgian/French bistro — Marcusstraat',why:'Good final Amsterdam dinner.',tag:'Book ahead'}
 ],
-'7_5':[
+'8_4':[
 {icon:'🍛',name:'Bundobust',type:'Indian street food + craft beer — Bold Street',why:'Casual, fun, great post-Champions League dinner. No reservations.',tag:null},
 {icon:'🍽️',name:'Röski',type:'Modern tasting menu — Hope Street',why:'Liverpool’s best fine dining. Book ahead.',tag:'Book ahead'}
 ],
-'8_3':[
+'7_4':[
 {icon:'🏛️',name:'The Art School',type:'Fine dining — Hope Street',why:'The best restaurant in Liverpool. Book ahead.',tag:'⭐ Book ahead'},
 {icon:'🥙',name:'Maray',type:'Middle Eastern small plates — Bold Street',why:'Casual, excellent, no reservations.',tag:null}
 ],
@@ -461,28 +482,83 @@ const BOOKINGS=[
 {id:'bk16',icon:'🎨',text:'Van Gogh Museum — 25 Jan 09:00 (2 tickets)',done:true},
 {id:'bk17',icon:'🏛️',text:'Louvre — 22 Jan 18:30 (tickets + audio guides)',done:true},
 {id:'bk18',icon:'🎭',text:'Palais Garnier — 22 Jan 10:00, book at operadeparis.fr',done:false},
-{id:'bk19',icon:'🏟️',text:'Anfield Stadium Tour — 29 Jan 10:00, book at liverpoolfc.com (derby now confirmed)',done:false}
+{id:'bk19',icon:'🏟️',text:'Anfield Stadium Tour — Thu 28 Jan 11:00, book at liverpoolfc.com (dressing rooms closed the day before a home match, so not Fri)',done:false}
+];
+
+const MUST=[
+{city:'🗼 Paris',items:[
+{id:'m_p1',icon:'🗼',text:'Eiffel Tower — night sparkle + Trocadéro',day:1,note:'Thu night (Pont d’Iéna) + Fri daytime'},
+{id:'m_p2',icon:'🏛️',text:'Louvre',day:1,note:'Fri 22 Jan 18:30 · booked'},
+{id:'m_p3',icon:'⛪',text:'Notre-Dame',day:1,note:'Fri 22 Jan'},
+{id:'m_p4',icon:'🎬',text:'Emily in Paris — Place de l’Estrapade',day:1,note:'Fri 22 Jan'},
+{id:'m_p5',icon:'🎨',text:'Musée d’Orsay (Van Gogh)',day:3,note:'Sun 24 Jan 09:30 · booked, with audio guides'},
+{id:'m_p6',icon:'🎭',text:'Palais Garnier',day:1,note:'Fri 22 Jan 10:00 · tickets not released yet'},
+{id:'m_p7',icon:'☕',text:'Angelina hot chocolate',day:1,note:'Fri 22 Jan · droppable if the queue is long'},
+{id:'m_p8',icon:'💃',text:'Crazy Horse',day:2,note:'Sat 23 Jan 21:30 · booked'},
+{id:'m_p9',icon:'🌅',text:'Montmartre + Sacré-Cœur',day:null,note:'optional · only free-ish slot is Sat 23 late afternoon, instead of the shopping stops'},
+{id:'m_p10',icon:'🪟',text:'Sainte-Chapelle',day:null,note:'optional · right next to Notre-Dame; only if Fri 22 runs ahead — check hours and tickets'}
+]},
+{city:'🌷 Amsterdam',items:[
+{id:'m_a1',icon:'🎨',text:'Van Gogh Museum',day:4,note:'Mon 25 Jan 09:00 · booked'},
+{id:'m_a2',icon:'🌬️',text:'Zaanse Schans windmills',day:5,note:'Tue 26 Jan'},
+{id:'m_a3',icon:'🌸',text:'Bloemenmarkt',day:4,note:'Mon 25 Jan'},
+{id:'m_a4',icon:'🌊',text:'Nine Streets + canal walk',day:4,note:'Mon 25 Jan'},
+{id:'m_a5',icon:'🏬',text:'Dam Square + De Bijenkorf',day:4,note:'Mon 25 Jan'},
+{id:'m_a6',icon:'🍟',text:'Heertje Friet',day:4,note:'Mon 25 Jan'},
+{id:'m_a7',icon:'🍪',text:'Van Stapele cookie',day:4,note:'Mon 25 Jan · Heilige Weg 57'},
+{id:'m_a8',icon:'🛶',text:'Canal cruise (plain evening cruise)',day:4,note:'optional block Mon 25 / Tue 26 — not booked'},
+{id:'m_a9',icon:'🖼️',text:'Rijksmuseum',day:null,note:'open daily 09:00–17:00, timed start required, ~3 h. Best slot: Mon 25 after Van Gogh (next door) or Tue 26 afternoon'},
+{id:'m_a10',icon:'🏠',text:'Anne Frank House',day:null,note:'tickets only at annefrank.org, released Tuesdays 10:00 Amsterdam time for the week 6 weeks ahead — your 25–31 Jan week went on sale Tue 15 Dec, check now. Evening slot Mon 25 / Tue 26 after the canal walk'},
+{id:'m_a11',icon:'🛒',text:'Albert Cuyp Market',day:null,note:'Mon–Sat ~09:30–17:00, closed Sunday. Slot: Mon 25 lunch after Van Gogh, or Tue 26 afternoon'},
+{id:'m_a12',icon:'🧇',text:'Lanskroon honey waffle',day:null,note:'Singel 385, open daily (8:00–17:30, Sat 9:00, Sun 10:00). On the walk Bloemenmarkt → Nine Streets, Mon 25'},
+{id:'m_a13',icon:'🍽️',text:'Dinner canal cruise',day:null,note:'LOVERS dinner cruise sails Wed/Fri/Sat 19:00 only — none of your Amsterdam evenings (Sun–Tue). Check other operators or swap for a plain evening cruise'},
+{id:'m_a14',icon:'🏡',text:'Begijnhof courtyard',day:null,note:'optional · free hidden courtyard off Spui, short detour on the Lanskroon walk'}
+]},
+{city:'⚽ Liverpool',items:[
+{id:'m_l1',icon:'🏆',text:'Liverpool v RC Lens',day:6,note:'Wed 27 Jan 20:00 · booked'},
+{id:'m_l2',icon:'🔴',text:'Merseyside Derby',day:9,note:'Sat 30 Jan 12:30 · booked, lounge from 09:30'},
+{id:'m_l3',icon:'🏟️',text:'Anfield Stadium Tour',day:7,note:'Thu 28 Jan 11:00 · still to book — dressing rooms are closed the day before a home match'},
+{id:'m_l4',icon:'⛪',text:'Two cathedrals — Hope Street',day:7,note:'Thu 28 Jan'},
+{id:'m_l5',icon:'🎸',text:'The Beatles Story',day:8,note:'Fri 29 Jan 10:00 · book a timed slot'},
+{id:'m_l6',icon:'🌊',text:'Albert Dock + Pier Head',day:8,note:'Fri 29 Jan'},
+{id:'m_l7',icon:'🎶',text:'Cavern Club',day:8,note:'Fri daytime + Sat night'}
+]},
+{city:'🎡 London',items:[
+{id:'m_o1',icon:'🕰️',text:'Big Ben',day:10,note:'Sun 31 Jan golden hour'},
+{id:'m_o2',icon:'⛪',text:'Westminster Abbey',day:11,note:'Mon 1 Feb 09:30 · pre-book'},
+{id:'m_o3',icon:'🛡️',text:'Churchill War Rooms',day:11,note:'Mon 1 Feb 11:30 · pre-book'},
+{id:'m_o4',icon:'🎨',text:'National Gallery',day:11,note:'Mon 1 Feb'},
+{id:'m_o5',icon:'🛍️',text:'Covent Garden',day:11,note:'Mon 1 Feb'},
+{id:'m_o6',icon:'🖼️',text:'V&A Museum',day:12,note:'Tue 2 Feb'},
+{id:'m_o7',icon:'🌳',text:'Harrods + Hyde Park',day:12,note:'Tue 2 Feb'},
+{id:'m_o8',icon:'🎭',text:'West End show',day:null,note:'optional block exists on Tue 2 Feb — not booked, book ahead if you want it'}
+]}
 ];
 
 const TIPS=[
 {icon:'😴',title:'Jet Lag — Day 1',text:'Use the flight as a London night’s sleep. Sleep from ~21:30 London time. Danger window 14:00–17:00 on arrival day. No napping on the Eurostar.'},
-{icon:'🛂',title:'Paris → Amsterdam',text:'Fully within Schengen — no passport control or buffer needed at Gare du Nord. Just show up at the platform.'},
-{icon:'🏟️',title:'Carlsberg Dugout',text:'Opens 17:00 (3hrs before RC Lens KO). Seating at premium — arrive at opening. Enter via Main Stand Reception Level 2, lounge Level 4.'},
+{icon:'🛂',title:'London → Paris (St Pancras)',text:'This is the real border crossing: ticket gates, security, UK exit check, then French passport control with EES fingerprint/photo registration. Be there by 14:16; gates close 15:01.'},
+{icon:'🛂',title:'ETIAS',text:'Singapore passport holders will need ETIAS once it starts. The EU has said Q4 2026 but other reports say no confirmed start date — check europa.eu/etias before you fly.'},
+{icon:'🚄',title:'Paris → Amsterdam',text:'Fully within Schengen — no passport control at Gare du Nord, but still be at the station by 15:03 for the 15:23 train.'},
+{icon:'🏟️',title:'Carlsberg Dugout',text:'Opens 17:00 (3hrs before RC Lens KO). Leave the Delta at 16:30. Seating at premium — arrive at opening. Enter via Main Stand Reception Level 2, lounge Level 4.'},
 {icon:'🎟️',title:'Forever Reds Lounge',text:'Opens 09:30 (3hrs before the 12:30 derby KO). Enter via Sir Kenny Dalglish Stand Reception. Cashless bar.'},
-{icon:'🌷',title:'Van Gogh Museum',text:'Book entry ticket (not reserve access) at vangoghmuseum.nl from Oct/Nov 2026. Sells out weeks ahead.'},
+{icon:'🌷',title:'Van Gogh Museum',text:'Booked: Mon 25 Jan 09:00. Tickets are in your booking emails — arrive a few minutes early.'},
+{icon:'🏛️',title:'Louvre on Friday',text:'Open until 21:00 on Wednesdays and Fridays; last entry 1 hour before closing and rooms clear 30 minutes before. Your timed entry is 18:30.'},
+{icon:'🏟️',title:'Anfield Stadium Tour',text:'Dressing rooms are closed the day before a home match, so do the tour on Thu 28 Jan, not Fri. Tours are busy the day after a match — book early.'},
+{icon:'🏠',title:'Anne Frank House',text:'Tickets only at annefrank.org, released Tuesdays 10:00 Amsterdam time for the week six weeks ahead. No door sales, no waiting list.'},
 {icon:'💳',title:'Amsterdam + London',text:'Contactless bank card works on all Amsterdam GVB trams/metro/bus and London Tube/bus. No Oyster needed.'},
-{icon:'🚌',title:'To Anfield',text:'Bus 17 from Queen Square (in front of Delta Hotels) direct to Anfield. OR 917 matchday express from Commutation Row. Both work well.'},
-{icon:'🛫',title:'Departure morning',text:'Leave citizenM Victoria by 06:30. Walk to Victoria Station. Gatwick Express direct ~30 min. At LGW by 07:05. SQ309 09:20.'},
+{icon:'🚌',title:'To Anfield',text:'Bus 17 from Queen Square Bus Station direct to Anfield, or the 917 matchday express from Commutation Row (about 15 min). After the match the 917 returns from Walton Lane.'},
+{icon:'🛫',title:'Departure morning',text:'Leave citizenM Victoria by 06:30. Walk to Victoria Station. Gatwick Express direct ~30 min — it stops at the South Terminal, so take the free shuttle (~2 min) to the North Terminal where SQ309 departs. At LGW by 07:05, check-in by ~07:30. SQ309 09:20.'},
 {icon:'🌡️',title:'January weather',text:'Paris 4–8°C · Amsterdam 2–7°C (coldest) · Liverpool 4–8°C with Mersey wind · London 5–10°C. Proper winter coat throughout.'},
 {icon:'💴',title:'Currency',text:'Euro: Paris + Amsterdam. GBP: Liverpool + London. All four cities near-cashless.'}
 ];
 
 // ═══════════════════ STATE ═══════════════════
-let state={edits:{},notes:{},customBlocks:{},bookingDone:{}};
+let state={edits:{},notes:{},customBlocks:{},bookingDone:{},mustDone:{}};
 let activeCity=0,activeDay=0,saveTimer=null,expandedBlocks=new Set();
 
 function syncBadge(s){const e=document.getElementById('syncBadge'),l=document.getElementById('syncLabel');e.className='sync-badge '+s;l.textContent=s==='saving'?'Saving…':s==='error'?'Offline':'Synced';}
-async function loadState(){try{const r=await fetch('/api/state?trip=europe2027');if(!r.ok)throw 0;const d=await r.json();state.edits=d.edits||{};state.notes=d.notes||{};state.customBlocks=d.customBlocks||{};state.bookingDone=d.bookingDone||{};syncBadge('idle');}catch{syncBadge('error');}}
+async function loadState(){try{const r=await fetch('/api/state?trip=europe2027');if(!r.ok)throw 0;const d=await r.json();state.edits=d.edits||{};state.notes=d.notes||{};state.customBlocks=d.customBlocks||{};state.bookingDone=d.bookingDone||{};state.mustDone=d.mustDone||{};syncBadge('idle');}catch{syncBadge('error');}}
 async function saveState(){syncBadge('saving');try{const r=await fetch('/api/state?trip=europe2027',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(state)});if(!r.ok)throw 0;syncBadge('idle');}catch{syncBadge('error');}}
 function scheduleSave(){clearTimeout(saveTimer);saveTimer=setTimeout(saveState,500);}
 function getCB(d){return state.customBlocks[String(d)]||[];}
@@ -601,6 +677,7 @@ function toggleSection(id){
   else{body.classList.add('open');toggle.classList.add('sec-open');
     if(id==='Bookings')renderBookings();
     else if(id==='Tips')renderTips();
+    else if(id==='Must')renderMust();
     else if(id==='Glance')renderGlance();}
 }
 
@@ -620,6 +697,32 @@ function toggleBookingDone(id){
   const base=BOOKINGS.find(b=>b.id===id);
   state.bookingDone[id]=!(state.bookingDone[id]!==undefined?state.bookingDone[id]:(base?base.done:false));
   scheduleSave();renderBookings();
+}
+
+function mustIsDone(it){return state.mustDone[it.id]!==undefined?state.mustDone[it.id]:(it.day!==null);}
+function renderMust(){
+  let total=0,done=0;
+  const html=MUST.map(g=>{
+    const rows=g.items.map(it=>{
+      const d=mustIsDone(it);total++;if(d)done++;
+      const go=it.day!==null?`<button class="glance-btn" onclick="jumpToDay(${it.day})" style="flex-shrink:0">${DAYS[it.day].label} →</button>`:'';
+      const sub=it.day!==null?`<div class="must-sub">${esc(it.note)}</div>`:`<div class="must-sub warn">Not scheduled · ${esc(it.note)}</div>`;
+      return`<div class="check-row">
+        <div class="check-box ${d?'done':'todo'}" onclick="toggleMust('${it.id}')">${d?'✓':esc(it.icon)}</div>
+        <div class="row-text-wrap" onclick="toggleMust('${it.id}')"><div class="must-text">${esc(it.icon)} ${esc(it.text)}</div>${sub}</div>
+        ${go}
+      </div>`;
+    }).join('');
+    return`<div class="must-city">${g.city}</div>${rows}`;
+  }).join('');
+  document.getElementById('mustContainer').innerHTML=`<div class="must-legend">✓ = in your plan · tap an unticked item to add it to the plan, tap again to drop it. Items in yellow are not scheduled in any day yet.</div>`+html;
+  document.getElementById('secMetaMust').textContent=done+' of '+total+' in the plan';
+}
+function toggleMust(id){
+  let it=null;MUST.forEach(g=>g.items.forEach(x=>{if(x.id===id)it=x;}));
+  if(!it)return;
+  state.mustDone[id]=!mustIsDone(it);
+  scheduleSave();renderMust();
 }
 
 function renderTips(){document.getElementById('tipsContainer').innerHTML=TIPS.map(t=>`<div class="tip-card"><div class="tip-emoji">${t.icon}</div><div class="tip-title">${esc(t.title)}</div><div class="tip-text">${esc(t.text)}</div></div>`).join('');}
